@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Home Ledger — Part 4 Showroom Advisor (Offline Backup)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; color: #0f172a; background: #f8fafc; }
+  h1 { margin-bottom: 4px; }
+  .sub { color: #475569; margin-bottom: 24px; }
+  .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 20px; margin-bottom: 22px; }
+  .verdict { background: #ecfdf5; border-left: 4px solid #16a34a; padding: 8px 12px; }
+  .sens { color: #334155; font-size: 0.92rem; }
+  .ladder-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 12px 0; }
+  .ladder-table th { background: #0f172a; color: #ffffff; text-align: left; padding: 8px; }
+  .ladder-table td { border-bottom: 1px solid #e2e8f0; padding: 7px 8px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.84rem; }
+</style>
+</head>
+<body>
+  <h1>Home Ledger — Part 4 Showroom Advisor (Offline Static Backup)</h1>
+  <p class="sub">Generated for InferWorks Hackathon 2026 | Provenance: [Measured], [Sourced], [Derived], [Assumed]</p>
+  
+            <div class="card">
+              <h2>SV-0050 — Peenya (home_ups, Honest &#x27;Buy Nothing&#x27; Case)</h2>
+              <p><strong>Inputs [Assumed]:</strong> Bill ₹2,200/mo |
+                 Budget ₹60,000 |
+                 Roof 0 sq ft |
+                 Never-off 350 W</p>
+              <p class="verdict"><strong>Recommended Verdict:</strong> 0. Buy Nothing (Current)</p>
+              <p><strong>Sanity Check:</strong> [Measured] Backed-up circuit load = 162.3 kWh/mo (floor) vs. [Assumed] bill-implied whole-home demand = 256.2 kWh/mo from ₹2,200/mo.</p>
+              <table class="dataframe ladder-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rung</th>
+      <th>Recommended_SKU</th>
+      <th>Upfront_Cost_INR</th>
+      <th>Subsidy_INR</th>
+      <th>Net_Cost_INR</th>
+      <th>Monthly_Saving_INR</th>
+      <th>Payback_Months</th>
+      <th>Outage_Cover_Hrs</th>
+      <th>Fits_Budget</th>
+      <th>Provenance_Tags</th>
+      <th>Verdict_Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0. Buy Nothing (Current)</td>
+      <td>Keep ARIA-PRO-2250</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A (Baseline)</td>
+      <td>5.1</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Existing 1.80 kWh bank covers 5.1h (&gt;= 1.33h p90 outage) with rated headroom</td>
+    </tr>
+    <tr>
+      <td>1. Change a Setting</td>
+      <td>N/A</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A</td>
+      <td>5.1</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Not applicable (already optimized / non-hybrid)</td>
+    </tr>
+    <tr>
+      <td>2. Add Rooftop Solar</td>
+      <td>PV-KIT-1KW (Blocked)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A</td>
+      <td>5.1</td>
+      <td>False</td>
+      <td>[Assumed]</td>
+      <td>Insufficient roof (&lt;100 sq ft)</td>
+    </tr>
+    <tr>
+      <td>3. Resize Battery / Inverter</td>
+      <td>Keep ARIA-PRO-2250 + Keep existing battery</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Backup only (no bill ROI)</td>
+      <td>5.1</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived]</td>
+      <td>Current hardware already meets 402W &amp; 0.9 kWh target</td>
+    </tr>
+    <tr>
+      <td>4. Upgrade to Solar Hybrid</td>
+      <td>HELIOS-1800 + BAT-LFP-24-100 (No new PV)</td>
+      <td>75500</td>
+      <td>0</td>
+      <td>75500</td>
+      <td>0</td>
+      <td>Backup only (no new PV)</td>
+      <td>6.9</td>
+      <td>False</td>
+      <td>[Measured] [Sourced] [Derived] [Assumed]</td>
+      <td>6.9h LFP backup + 0.0 kWp solar (Exceeds ₹60,000 budget)</td>
+    </tr>
+  </tbody>
+</table>
+              <p class="sens"><strong>Sensitivity:</strong> Verdict holds unless roof space &gt;=100 sq ft unlocks rooftop solar OR critical load rises above 900 W.</p>
+            </div>
+            
+            <div class="card">
+              <h2>SV-0036 — Peenya (fw 1.3.8 home_ups, Solar + LFP Upgrade Case)</h2>
+              <p><strong>Inputs [Assumed]:</strong> Bill ₹5,800/mo |
+                 Budget ₹145,000 |
+                 Roof 350 sq ft |
+                 Never-off 650 W</p>
+              <p class="verdict"><strong>Recommended Verdict:</strong> 2. Add Rooftop Solar</p>
+              <p><strong>Sanity Check:</strong> [Measured] Backed-up circuit load = 219.8 kWh/mo (floor) vs. [Assumed] bill-implied whole-home demand = 795.8 kWh/mo from ₹5,800/mo.</p>
+              <table class="dataframe ladder-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rung</th>
+      <th>Recommended_SKU</th>
+      <th>Upfront_Cost_INR</th>
+      <th>Subsidy_INR</th>
+      <th>Net_Cost_INR</th>
+      <th>Monthly_Saving_INR</th>
+      <th>Payback_Months</th>
+      <th>Outage_Cover_Hrs</th>
+      <th>Fits_Budget</th>
+      <th>Provenance_Tags</th>
+      <th>Verdict_Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0. Buy Nothing (Current)</td>
+      <td>Keep ARIA-1100</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A (Baseline)</td>
+      <td>1.5</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Baseline keeps short backup (1.5h vs 1.33h p90)</td>
+    </tr>
+    <tr>
+      <td>1. Change a Setting</td>
+      <td>N/A</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A</td>
+      <td>1.5</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Not applicable (already optimized / non-hybrid)</td>
+    </tr>
+    <tr>
+      <td>2. Add Rooftop Solar</td>
+      <td>3x PV-KIT-1KW + HELIOS-GT-3K</td>
+      <td>168000</td>
+      <td>78000</td>
+      <td>90000</td>
+      <td>1965</td>
+      <td>45.8</td>
+      <td>1.5</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived] [Assumed]</td>
+      <td>Adds 3 kWp (~295 kWh/mo at 3.85 kWh/kWp/d); ₹78,000 PM Surya Ghar subsidy</td>
+    </tr>
+    <tr>
+      <td>3. Resize Battery / Inverter</td>
+      <td>Keep ARIA-1100 + BAT-TUB-200</td>
+      <td>18500</td>
+      <td>0</td>
+      <td>18500</td>
+      <td>0</td>
+      <td>Backup only (no bill ROI)</td>
+      <td>3.0</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived]</td>
+      <td>Delivers 3.0h backup cover (1.92 kWh) at 650W</td>
+    </tr>
+    <tr>
+      <td>4. Upgrade to Solar Hybrid</td>
+      <td>HELIOS-2750 + BAT-LFP-24-100 + 2x PV-KIT-1KW</td>
+      <td>169000</td>
+      <td>60000</td>
+      <td>109000</td>
+      <td>1310</td>
+      <td>83.2</td>
+      <td>3.7</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived] [Assumed]</td>
+      <td>3.7h LFP backup + 2.0 kWp solar</td>
+    </tr>
+  </tbody>
+</table>
+              <p class="sens"><strong>Sensitivity:</strong> Verdict holds unless grid tariff drops &gt;20% or monthly bill falls below ₹1,800/mo (payback &gt;72 months flips to Buy Nothing).</p>
+            </div>
+            
+            <div class="card">
+              <h2>SV-0043 — Peenya (solar_hybrid, Undersized Resize Case)</h2>
+              <p><strong>Inputs [Assumed]:</strong> Bill ₹8,500/mo |
+                 Budget ₹160,000 |
+                 Roof 80 sq ft |
+                 Never-off 2,600 W</p>
+              <p class="verdict"><strong>Recommended Verdict:</strong> 3. Resize Battery / Inverter</p>
+              <p><strong>Sanity Check:</strong> [Measured] Backed-up circuit load = 783.5 kWh/mo (floor) vs. [Assumed] bill-implied whole-home demand = 1200.5 kWh/mo from ₹8,500/mo.</p>
+              <table class="dataframe ladder-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rung</th>
+      <th>Recommended_SKU</th>
+      <th>Upfront_Cost_INR</th>
+      <th>Subsidy_INR</th>
+      <th>Net_Cost_INR</th>
+      <th>Monthly_Saving_INR</th>
+      <th>Payback_Months</th>
+      <th>Outage_Cover_Hrs</th>
+      <th>Fits_Budget</th>
+      <th>Provenance_Tags</th>
+      <th>Verdict_Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0. Buy Nothing (Current)</td>
+      <td>Keep HELIOS-3750</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A (Baseline)</td>
+      <td>1.9</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Baseline keeps short backup (1.9h vs 1.33h p90), inverter load stress (3000W)</td>
+    </tr>
+    <tr>
+      <td>1. Change a Setting</td>
+      <td>Audit setting (SVC-CONFIG ₹600 optional)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A (Already active)</td>
+      <td>1.9</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Solar already generating (4.10 kWh/kWp/d); daytime grid draw reflects load exceeding 2.0 kWp array</td>
+    </tr>
+    <tr>
+      <td>2. Add Rooftop Solar</td>
+      <td>PV-KIT-1KW (Blocked)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A</td>
+      <td>1.9</td>
+      <td>False</td>
+      <td>[Assumed]</td>
+      <td>Insufficient roof (&lt;100 sq ft)</td>
+    </tr>
+    <tr>
+      <td>3. Resize Battery / Inverter</td>
+      <td>Keep HELIOS-3750 + BAT-LFP-48-50</td>
+      <td>54000</td>
+      <td>0</td>
+      <td>54000</td>
+      <td>0</td>
+      <td>Backup only (no bill ROI)</td>
+      <td>2.8</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived]</td>
+      <td>Covers 2.8h at 2600W critical load; isolate non-critical AC (measured p95=3175W &gt; 3000W)</td>
+    </tr>
+    <tr>
+      <td>4. Upgrade to Solar Hybrid</td>
+      <td>HELIOS-3750 + 2x BAT-LFP-48-100 (No new PV)</td>
+      <td>196000</td>
+      <td>0</td>
+      <td>196000</td>
+      <td>0</td>
+      <td>Backup only (no new PV)</td>
+      <td>3.7</td>
+      <td>False</td>
+      <td>[Measured] [Sourced] [Derived] [Assumed]</td>
+      <td>3.7h LFP backup + 2.0 kWp solar (Exceeds ₹160,000 budget)</td>
+    </tr>
+  </tbody>
+</table>
+              <p class="sens"><strong>Sensitivity:</strong> Verdict holds for resilience regardless of electricity tariff (backup-only sizing for 2600W across 177h/yr area outages); flips to Buy Nothing if critical load drops below 2,430 W.</p>
+            </div>
+            
+            <div class="card">
+              <h2>SV-0002 — Koramangala (solar_hybrid, Bonus ₹0 &#x27;Change a Setting&#x27; Case)</h2>
+              <p><strong>Inputs [Assumed]:</strong> Bill ₹6,500/mo |
+                 Budget ₹50,000 |
+                 Roof 0 sq ft |
+                 Never-off 1,000 W</p>
+              <p class="verdict"><strong>Recommended Verdict:</strong> 1. Change a Setting</p>
+              <p><strong>Sanity Check:</strong> [Measured] Backed-up circuit load = 481.9 kWh/mo (floor) vs. [Assumed] bill-implied whole-home demand = 900.7 kWh/mo from ₹6,500/mo.</p>
+              <table class="dataframe ladder-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rung</th>
+      <th>Recommended_SKU</th>
+      <th>Upfront_Cost_INR</th>
+      <th>Subsidy_INR</th>
+      <th>Net_Cost_INR</th>
+      <th>Monthly_Saving_INR</th>
+      <th>Payback_Months</th>
+      <th>Outage_Cover_Hrs</th>
+      <th>Fits_Budget</th>
+      <th>Provenance_Tags</th>
+      <th>Verdict_Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0. Buy Nothing (Current)</td>
+      <td>Keep HELIOS-3750</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A (Baseline)</td>
+      <td>4.9</td>
+      <td>True</td>
+      <td>[Measured]</td>
+      <td>Existing 4.86 kWh bank covers 4.9h (&gt;= 0.42h p90 outage) with rated headroom</td>
+    </tr>
+    <tr>
+      <td>1. Change a Setting</td>
+      <td>Switch to solar_first (₹0 DIY / ₹600 SVC-CONFIG)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1149</td>
+      <td>0.0</td>
+      <td>4.9</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived]</td>
+      <td>Unit drew 2067 kWh/yr from grid in sunny hours (declared 'solar_first'); switching recovers ~172 kWh/mo</td>
+    </tr>
+    <tr>
+      <td>2. Add Rooftop Solar</td>
+      <td>PV-KIT-1KW (Blocked)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>N/A</td>
+      <td>4.9</td>
+      <td>False</td>
+      <td>[Assumed]</td>
+      <td>Insufficient roof (&lt;100 sq ft)</td>
+    </tr>
+    <tr>
+      <td>3. Resize Battery / Inverter</td>
+      <td>Keep HELIOS-3750 + Keep existing battery</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Backup only (no bill ROI)</td>
+      <td>4.9</td>
+      <td>True</td>
+      <td>[Measured] [Sourced] [Derived]</td>
+      <td>Current hardware already meets 1150W &amp; 2.5 kWh target</td>
+    </tr>
+    <tr>
+      <td>4. Upgrade to Solar Hybrid</td>
+      <td>HELIOS-3750 + BAT-LFP-48-100 (No new PV)</td>
+      <td>98000</td>
+      <td>0</td>
+      <td>98000</td>
+      <td>0</td>
+      <td>Backup only (no new PV)</td>
+      <td>4.9</td>
+      <td>False</td>
+      <td>[Measured] [Sourced] [Derived] [Assumed]</td>
+      <td>4.9h LFP backup + 3.0 kWp solar (Exceeds ₹50,000 budget)</td>
+    </tr>
+  </tbody>
+</table>
+              <p class="sens"><strong>Sensitivity:</strong> Verdict holds at any positive tariff (&gt;₹0/kWh) because changing output_priority costs ₹0 hardware (or ₹600 technician visit) and saves ~₹1,149/mo.</p>
+            </div>
+            
+  <div class="card">
+    <h2>Sourced Tariffs, Subsidies &amp; Catalogue References</h2>
+    <pre>{
+  &quot;kerc_bescom_lt1&quot;: {
+    &quot;name&quot;: &quot;KERC / BESCOM LT-1 Domestic Flat Tariff (Bengaluru)&quot;,
+    &quot;citation&quot;: &quot;KERC Tariff Order dated 27.03.2025, Tariff Schedule LT-1, FY 2026\u201327 column; retrieved 2026-12-05&quot;,
+    &quot;effective_period&quot;: &quot;FY 2026\u201327 (effective 1 April 2026)&quot;,
+    &quot;retrieved_date&quot;: &quot;2026-12-05&quot;,
+    &quot;source_url&quot;: &quot;https://kerc.karnataka.gov.in/ / https://bescom.karnataka.gov.in/&quot;,
+    &quot;energy_charge_inr_per_kwh&quot;: 5.8,
+    &quot;pg_surcharge_inr_per_kwh&quot;: 0.35,
+    &quot;fixed_charge_per_kw_inr&quot;: 150.0,
+    &quot;default_sanctioned_kw&quot;: 3.0,
+    &quot;electricity_tax_pct&quot;: 9.0,
+    &quot;tax_base&quot;: &quot;energy_charge + fixed_charge&quot;,
+    &quot;effective_marginal_inr_per_kwh&quot;: 6.672,
+    &quot;provenance&quot;: &quot;[Sourced]&quot;
+  },
+  &quot;pm_surya_ghar&quot;: {
+    &quot;name&quot;: &quot;PM Surya Ghar: Muft Bijli Yojana Central Financial Assistance&quot;,
+    &quot;effective_period&quot;: &quot;FY 2026\u201327 (Active)&quot;,
+    &quot;retrieved_date&quot;: &quot;2026-12-05&quot;,
+    &quot;source_url&quot;: &quot;https://pmsuryaghar.gov.in/ &amp; https://pib.gov.in/&quot;,
+    &quot;tier1_upto_2kw_inr_per_kw&quot;: 30000.0,
+    &quot;tier2_2to3kw_inr_per_kw&quot;: 18000.0,
+    &quot;max_subsidy_cap_inr&quot;: 78000.0,
+    &quot;provenance&quot;: &quot;[Sourced]&quot;
+  },
+  &quot;catalogue_pricing&quot;: {
+    &quot;name&quot;: &quot;Suryavolt Indicative Retail Catalogue (incl. GST, excl. subsidy)&quot;,
+    &quot;effective_period&quot;: &quot;Current Hackathon Catalogue&quot;,
+    &quot;retrieved_date&quot;: &quot;2026-12-05&quot;,
+    &quot;source_url&quot;: &quot;data/raw/catalogue.csv&quot;,
+    &quot;provenance&quot;: &quot;[Sourced]&quot;
+  }
+}</pre>
+  </div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "fleet_units_total": 54,
+  "fw_2x_units": 42,
+  "fw_1x_units_rescued": 12,
+  "fw_1x_unit_ids": [
+    "SV-0001",
+    "SV-0006",
+    "SV-0016",
+    "SV-0020",
+    "SV-0022",
+    "SV-0023",
+    "SV-0029",
+    "SV-0032",
+    "SV-0033",
+    "SV-0036",
+    "SV-0046",
+    "SV-0048"
+  ],
+  "raw_rows_total": 5658105,
+  "raw_rows_2x": 4401170,
+  "raw_rows_1x_unified": 1256935,
+  "clean_rows_final": 5650471,
+  "epoch_reset_rows_excluded": 240,
+  "epoch_reset_devices": {
+    "SV-0054": 240
+  },
+  "out_of_order_devices": {
+    "fw_2x": 2,
+    "fw_1x": 12
+  },
+  "duplicates_dropped": {
+    "fw_2x_total": 5812,
+    "fw_2x_exact": 5804,
+    "fw_2x_conflicting": 8,
+    "fw_1x_total": 1582,
+    "fw_1x_exact": 1582,
+    "fw_1x_conflicting": 0,
+    "total_dropped": 7394
+  },
+  "sentinel_outliers_flagged": {
+    "bad_soc_gt100_or_lt0_raw_total": 86,
+    "bad_soc_1x_raw": 20,
+    "bad_soc_2x_raw": 66,
+    "bad_soc_post_dedup": 86,
+    "bad_temp_lt_neg5_or_gt75_raw_total": 113,
+    "bad_temp_1x_raw_f_neg40": 30,
+    "bad_temp_2x_raw_c_neg40": 83,
+    "bad_temp_post_dedup": 113,
+    "bad_vgrid_post_dedup": 0
+  },
+  "undocumented_1x_err_codes": {
+    "E_UNDOC_33": 118,
+    "E_UNDOC_17": 117
+  },
+  "sign_agreement_verified": {
+    "2.x": {
+      "discharging_pos_current_pct": 100.0,
+      "charging_neg_current_pct": 100.0
+    },
+    "1.x": {
+      "discharging_pos_current_pct": 100.0,
+      "charging_neg_current_pct": 100.0
+    }
+  },
+  "cohort_hunch_test": {
+    "helios_3750_lfp": {
+      "n": 14,
+      "exposures": {
+        "hot_hours": {
+          "n_valid": 14,
+          "spearman_rho": -0.1988,
+          "p_value": 0.495699
+        },
+        "imbalance_p90_mv": {
+          "n_valid": 14,
+          "spearman_rho": -0.533,
+          "p_value": 0.04968
+        },
+        "deep_discharge_pct": {
+          "n_valid": 14,
+          "spearman_rho": -0.3068,
+          "p_value": 0.285933
+        }
+      }
+    },
+    "pooled_lfp": {
+      "n": 25,
+      "exposures": {
+        "hot_hours": {
+          "n_valid": 25,
+          "spearman_rho": -0.3037,
+          "p_value": 0.140026
+        },
+        "imbalance_p90_mv": {
+          "n_valid": 25,
+          "spearman_rho": -0.4485,
+          "p_value": 0.024531
+        },
+        "deep_discharge_pct": {
+          "n_valid": 25,
+          "spearman_rho": -0.2456,
+          "p_value": 0.236717
+        }
+      }
+    }
+  },
+  "part3_market_test": {
+    "kruskal_area_outage_H": 52.5576,
+    "kruskal_area_outage_p": 2.1601986768026123e-07,
+    "kruskal_area_sag_H": 52.7245,
+    "kruskal_area_sag_p": 2.0145511446034532e-07,
+    "kruskal_area_type_outage_H": 17.7462,
+    "kruskal_area_type_outage_p": 0.0013832837415152066,
+    "market_verdict": "Multiple distinct micro-markets (Kruskal-Wallis H=52.56, p=2.16e-07; outage spread 3.1\u2013176.1 hrs/yr, 57.2x ratio; note all individual areas have n=3..7)",
+    "top_area": "Peenya Industrial Area"
+  },
+  "demo_trace_units": [
+    "SV-0002",
+    "SV-0004",
+    "SV-0006",
+    "SV-0007",
+    "SV-0012",
+    "SV-0013",
+    "SV-0014",
+    "SV-0017",
+    "SV-0019",
+    "SV-0023",
+    "SV-0028",
+    "SV-0030",
+    "SV-0036",
+    "SV-0037",
+    "SV-0038",
+    "SV-0043",
+    "SV-0044",
+    "SV-0049",
+    "SV-0050",
+    "SV-0053",
+    "SV-0054"
+  ],
+  "demo_trace_rows": 2199959
+}
